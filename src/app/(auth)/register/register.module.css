@@ -1,0 +1,335 @@
+.registerPage {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+    background: var(--bg-light-3);
+}
+
+.registerPage::before,
+.registerPage::after {
+    position: absolute;
+    z-index: 0;
+    pointer-events: none;
+    background: var(--bg-light-2);
+    content: "";
+}
+
+.registerPage::before {
+    top: -13rem;
+    right: -8rem;
+    width: 36rem;
+    height: 30rem;
+    border-radius: 0 0 0 100%;
+    opacity: 0.14;
+}
+
+.registerPage::after {
+    bottom: -15rem;
+    left: -11rem;
+    width: 38rem;
+    height: 27rem;
+    border-radius: 0 100% 0 0;
+    opacity: 0.18;
+}
+
+.registerLeft,
+.registerRight {
+    position: relative;
+    z-index: 1;
+    min-width: 0;
+    min-height: 0;
+}
+
+/* Keep the collage as a background behind the brand copy. */
+.registerLeft {
+    background-color: var(--bg-light-3);
+    background-image: url("/images/VENDORA Pink Lifestyle Collage.png");
+    background-position: 100% 100%;
+    background-repeat: no-repeat;
+    background-size: min(78%, 60rem);
+    padding: clamp(3rem, 5vw, 6rem) clamp(2.4rem, 6.5vw, 9rem);
+}
+
+.logo {
+    display: block;
+    width: clamp(15rem, 16vw, 21rem);
+}
+
+.logo img {
+    width: 100%;
+    height: auto;
+}
+
+.intro {
+    max-width: 62rem;
+    margin-top: clamp(3rem, 5vh, 5rem);
+}
+
+.intro h1 {
+    color: var(--color-text-1);
+    font-size: clamp(3.8rem, 4.2vw, 5.8rem);
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 1.1;
+}
+
+.intro h1 span {
+    display: block;
+    color: var(--color-text-7);
+}
+
+.underline {
+    width: 8rem;
+    height: 0.4rem;
+    margin: 1.8rem 0 1.5rem;
+    border-radius: 999px;
+    background: var(--color-text-7);
+}
+
+.intro p {
+    color: var(--color-text-4);
+    font-size: clamp(1.6rem, 1.4vw, 1.8rem);
+    line-height: 1.5;
+}
+
+.registerRight {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: clamp(2rem, 4vw, 5rem);
+}
+
+.formCard {
+    width: min(100%, 46rem);
+    padding: clamp(2.8rem, 3.2vw, 3.6rem);
+    border: 1px solid var(--border-color-light-1);
+    border-radius: 2rem;
+    background: var(--color-text-6);
+    box-shadow: var(--shadow-2);
+}
+
+.formCard h2 {
+    color: var(--color-text-1);
+    font-size: 2.8rem;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+}
+
+.subtitle {
+    margin-top: 0.8rem;
+    color: var(--color-text-5);
+    font-size: 1.45rem;
+    line-height: 1.5;
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    margin-top: 2.4rem;
+}
+
+.inputRow {
+    display: flex;
+    min-height: 5.4rem;
+    align-items: center;
+    gap: 1.2rem;
+    padding: 0 1.4rem;
+    border: 1px solid var(--border-color-light-2);
+    border-radius: 1.1rem;
+    color: var(--color-text-1);
+    transition: var(--transition-1);
+}
+
+.inputRow:focus-within {
+    border-color: var(--color-text-7);
+}
+
+.inputRow svg {
+    flex: 0 0 auto;
+}
+
+.inputRow input {
+    min-width: 0;
+    flex: 1;
+    color: var(--color-text-3);
+    font-size: 1.55rem;
+}
+
+.inputRow input::placeholder {
+    color: var(--color-text-5);
+    opacity: 1;
+}
+
+.passwordToggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-5);
+}
+
+.submitButton,
+.googleButton {
+    display: flex;
+    min-height: 5.2rem;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    border-radius: 1.1rem;
+    font-size: 1.55rem;
+    transition: var(--transition-1);
+}
+
+.submitButton {
+    margin-top: 0.4rem;
+    background: var(--color-text-7);
+    color: var(--color-text-6);
+    font-weight: 600;
+}
+
+.submitButton:hover {
+    background: var(--bg-button-2);
+}
+
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 1.3rem;
+    margin: 2.2rem 0 1.8rem;
+    color: var(--color-text-5);
+    font-size: 1.35rem;
+}
+
+.divider::before,
+.divider::after {
+    height: 1px;
+    flex: 1;
+    background: var(--border-color-light-2);
+    content: "";
+}
+
+.googleButton {
+    width: 100%;
+    border: 1px solid var(--border-color-light-2);
+    background: var(--color-text-6);
+    color: var(--color-text-1);
+    font-weight: 500;
+}
+
+.googleButton:hover {
+    background: var(--bg-light-3);
+}
+
+.googleButton img {
+    flex: 0 0 auto;
+}
+
+.footer {
+    margin-top: 2.1rem;
+    color: var(--color-text-5);
+    font-size: 1.35rem;
+    text-align: center;
+}
+
+.footer a {
+    margin-left: 0.4rem;
+    color: var(--color-text-7);
+    font-weight: 600;
+}
+
+.logo:focus-visible,
+.passwordToggle:focus-visible,
+.submitButton:focus-visible,
+.googleButton:focus-visible,
+.footer a:focus-visible {
+    outline: 2px solid var(--color-text-7);
+    outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+    .registerLeft {
+        padding-right: 4rem;
+        padding-left: 4rem;
+        background-size: min(82%, 48rem);
+    }
+
+    .registerRight {
+        padding: 2.4rem;
+    }
+}
+
+@media (max-width: 760px) {
+    .registerPage {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: minmax(22rem, 0.82fr) minmax(0, 1.18fr);
+    }
+
+    .registerLeft {
+        padding: 2.4rem 3rem 0;
+        background-position: right 2rem bottom;
+        background-size: min(43%, 28rem) auto;
+    }
+
+    .logo {
+        width: 15rem;
+    }
+
+    .intro {
+        max-width: 54%;
+        margin-top: 1.8rem;
+    }
+
+    .intro h1 {
+        font-size: clamp(2.7rem, 5.5vw, 3.8rem);
+        line-height: 1.12;
+    }
+
+    .underline {
+        width: 6rem;
+        margin: 1rem 0;
+    }
+
+    .intro p {
+        font-size: 1.35rem;
+    }
+
+    .registerRight {
+        align-items: flex-start;
+        overflow-x: hidden;
+        overflow-y: auto;
+        padding: 1.4rem 2rem 2.4rem;
+    }
+
+    .formCard {
+        width: min(100%, 42rem);
+        margin: auto;
+    }
+}
+
+@media (max-width: 480px) {
+    .registerPage {
+        grid-template-rows: minmax(20rem, 0.72fr) minmax(0, 1.28fr);
+    }
+
+    .registerLeft {
+        padding-right: 2rem;
+        padding-left: 2rem;
+        background-size: min(40%, 20rem) auto;
+    }
+
+    .intro {
+        max-width: 62%;
+    }
+
+    .formCard {
+        padding: 2.4rem 2rem;
+    }
+
+    .formCard h2 {
+        font-size: 2.5rem;
+    }
+}

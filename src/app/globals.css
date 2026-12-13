@@ -37,11 +37,6 @@
     /* Transition */
     --transition-1: all 0.2s ease;
 
-    /* Fonts */
-    --font-primary: var(--font-lato);
-    --font-secondary: var(--font-poppins);
-    --font-tertiary: var(--font-montserrat);
-    --font-four: var(--font-playfair);
 }
 
 /* =========================
@@ -66,9 +61,14 @@ html {
 body {
     width: 100%;
     position: relative;
+    /* Resolve Next.js font variables where the font classes are applied. */
+    --font-primary: var(--font-lato);
+    --font-secondary: var(--font-poppins);
+    --font-tertiary: var(--font-montserrat);
+    --font-four: var(--font-playfair);
     font-family: var(--font-secondary);
     font-size: 1.6rem;
-    color: var(--color-text-3);
+    color: var(--color-text-1);
     background: #ffffff;
 }
 

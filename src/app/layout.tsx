@@ -3,6 +3,7 @@ import { Lato, Poppins, Montserrat, Playfair_Display } from "next/font/google";
 import "./globals.css";
 
 /* ----------------- FONTS -----------------  */
+
 const lato = Lato({
   subsets: ["latin"],
   weight: ["400", "700"],
@@ -25,6 +26,7 @@ const playfair = Playfair_Display({
 });
 
 /* ----------------- METADATA -----------------  */
+
 export const metadata: Metadata = {
   title: "Vendora | Multi-Vendor Marketplace",
   description: "Discover products from multiple sellers, shop your favorites, and enjoy a seamless online shopping experience.",
