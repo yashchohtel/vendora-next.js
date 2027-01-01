@@ -26,6 +26,8 @@ export default function AuthPage({ mode }: AuthPageProps) {
         <main className="auth-page">
 
             <div className="container auth-layout">
+
+                {/* image and description  */}
                 <section className="auth-left" aria-label="Welcome to Vendora">
 
                     <Link href="/" className="auth-logo" aria-label="Vendora home">
@@ -53,23 +55,30 @@ export default function AuthPage({ mode }: AuthPageProps) {
 
                 </section>
 
+                {/* auth forms */}
                 <section className="auth-right" aria-labelledby={titleId}>
 
                     <div className="auth-card">
+
                         <h2 id={titleId}>
                             {isRegister ? "Create your account" : "Welcome back"}
                         </h2>
 
                         <p className="auth-subtitle">
-                            {isRegister
-                                ? "Start shopping across your favorite brands."
-                                : "Sign in to continue shopping."}
+                            {isRegister ?
+                                "Start shopping across your favorite brands."
+                                :
+                                "Sign in to continue shopping."
+                            }
+
                         </p>
 
                         <form className="auth-form">
 
+                            {/* full name - register */}
                             {isRegister && (
 
+                                
                                 <label className="auth-field">
                                     <UserRound size={19} aria-hidden="true" />
                                     <input
@@ -84,6 +93,7 @@ export default function AuthPage({ mode }: AuthPageProps) {
 
                             )}
 
+                            {/* email - register / login */}
                             <label className="auth-field">
 
                                 <Mail size={19} aria-hidden="true" />
@@ -99,6 +109,7 @@ export default function AuthPage({ mode }: AuthPageProps) {
 
                             </label>
 
+                            {/* password - login / register */}
                             <label className="auth-field">
 
                                 <Lock size={19} aria-hidden="true" />
@@ -132,6 +143,7 @@ export default function AuthPage({ mode }: AuthPageProps) {
 
                         </form>
 
+                        {/* continue with google button */}
                         <div className="auth-divider">
                             <span>or continue with</span>
                         </div>
@@ -152,10 +164,11 @@ export default function AuthPage({ mode }: AuthPageProps) {
                                 {isRegister ? "Sign in" : "Create an account"}
                             </Link>
                         </p>
-                        
+
                     </div>
                 </section>
             </div>
         </main>
     );
 }
+

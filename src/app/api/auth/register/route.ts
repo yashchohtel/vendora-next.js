@@ -3,60 +3,67 @@ import User from "@/app/models/user.model";
 import bcrypt from "bcryptjs";
 import { NextRequest, NextResponse } from "next/server";
 
-// POST request handler for user registration - http://localhost:3000/api/auth/register
 export async function POST(req: NextRequest) {
 
     try {
 
-        // connect to the database
-        await connectDb() 
+        const body: unknown = await req.json();
 
-        // parse the request body to get user details
-        const { name, email, password } = await req.json()
-
-        // check if the user already exists in the database
-        const existUser = await User.findOne({ email })
-
-        // if the user already exists, return a 400 response with an error message
-        if (existUser) {
-            return NextResponse.json(
-                { message: "User already exist" },
-                { status: 400 }
-            )
+        if (typeof body !== "object" || body === null || Array.isArray(body)) {
+            return NextResponse.json({ message: "Invalid request body" }, { status: 400 });
         }
 
-        // check if the password length is less than 6 characters
-        if (password.length < 6) {
-            return NextResponse.json(
-                { message: "Password must be atleast six characters" },
-                { status: 400 }
-            )
+        const data = body as Record<string, unknown>;
+        const name = typeof data.name === "string" ? data.name.trim() : "";
+        const email = typeof data.email === "string" ? data.email.trim().toLowerCase() : "";
+        const password = typeof data.password === "string" ? data.password : "";
+
+        if (name.length < 2 || name.length > 80) {
+            return NextResponse.json({ message: "Name must be 2–80 characters" }, { status: 400 });
         }
 
-        // hash the password using bcrypt
-        const hashedPassword = await bcrypt.hash(password, 10)
+        if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            return NextResponse.json({ message: "Enter a valid email" }, { status: 400 });
+        }
 
-        // create a new user in the database with the provided details and hashed password
-        const user = await User.create({
-            name,
-            email,
-            password: hashedPassword
-        })
+        if ([...password].length < 8 || new TextEncoder().encode(password).length > 72) {
+            return NextResponse.json({ message: "Password must be 8–72 bytes" }, { status: 400 });
+        }
 
-        // return a 200 response with the newly created user details
+        await connectDb();
+
+        if (await User.exists({ email })) {
+            return NextResponse.json({ message: "Email already registered" }, { status: 409 });
+        }
+
+        const hashedPassword = await bcrypt.hash(password, 12);
+
+        const user = await User.create({ name, email, password: hashedPassword });
+
         return NextResponse.json(
-            { user },
-            { status: 200 }
-        )
+            {
+                user: {
+                    id: user._id.toString(),
+                    name: user.name,
+                    email: user.email,
+                    role: user.role,
+                },
+            },
+            { status: 201, headers: { "Cache-Control": "no-store" } }
+        );
 
     } catch (error) {
 
-        // return error response
-        return NextResponse.json(
-            { message: `register error ${error}` },
-            { status: 500 }
-        )
+        if (error instanceof SyntaxError) {
+            return NextResponse.json({ message: "Invalid JSON" }, { status: 400 });
+        }
+
+        if (typeof error === "object" && error !== null && "code" in error && error.code === 11000) {
+            return NextResponse.json({ message: "Email already registered" }, { status: 409 });
+        }
+
+        console.error("Registration failed", error);
+        return NextResponse.json({ message: "Unable to create account" }, { status: 500 });
 
     }
-
-}
+};
