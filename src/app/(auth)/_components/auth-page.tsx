@@ -171,4 +171,3 @@ export default function AuthPage({ mode }: AuthPageProps) {
         </main>
     );
 }
-
